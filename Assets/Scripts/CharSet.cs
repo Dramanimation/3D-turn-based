@@ -2,22 +2,24 @@ using UnityEngine;
 
 public class CharSet : MonoBehaviour
 {
-    public int maxHealth;
-    [SerializeField] private int currHp;
+    public int maxHp;
+    public int currHp;
     public int dmg;
 
     void Start()
     {
-        currHp = maxHealth;
+        currHp = maxHp;
     }
 
-    public void TakeDmg(int damage)
+    public bool TakeDmg(int damage)
     {
         currHp -= damage;
+        Debug.Log(currHp); //testing purposes
 
         if (currHp <= 0)
         {
-            Destroy(gameObject);
+            return true;
         }
+        return false;
     }
 }
